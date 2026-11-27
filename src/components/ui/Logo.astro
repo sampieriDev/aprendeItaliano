@@ -1,0 +1,46 @@
+---
+/** Logotipo: tres puntos suaves (tricolor) + nombre del curso. */
+import { site } from '../../data/site';
+---
+
+<span class="logo">
+  <span class="logo__mark" aria-hidden="true"><i></i><i></i><i></i></span>
+  <span class="logo__name">{site.shortName}</span>
+</span>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--ink);
+  }
+  .logo__mark {
+    display: inline-flex;
+  }
+  .logo__mark i {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-left: -3px;
+    box-shadow: 0 0 0 2px var(--bg);
+  }
+  .logo__mark i:nth-child(1) {
+    background: #7f9d77;
+    margin-left: 0;
+  }
+  .logo__mark i:nth-child(2) {
+    background: #efe3cf;
+    box-shadow:
+      0 0 0 2px var(--bg),
+      inset 0 0 0 1px #d9cbb4;
+  }
+  .logo__mark i:nth-child(3) {
+    background: #d07a58;
+  }
+  .logo__name {
+    font: 600 1.12rem/1 var(--font-display);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+</style>

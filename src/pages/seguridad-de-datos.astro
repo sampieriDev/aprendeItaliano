@@ -1,0 +1,68 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { site } from '../data/site';
+const { owner } = site;
+---
+
+<LegalLayout
+  title="Seguridad de datos"
+  description="Las medidas que protegen tu información en este sitio y durante la compra del curso en Hotmart."
+>
+  <p>
+    Tu tranquilidad importa tanto como tu aprendizaje. Aquí te contamos cómo se protege tu información mientras navegas
+    por este sitio y cuando compras el curso.
+  </p>
+
+  <h2>1. Un sitio que no guarda datos personales</h2>
+  <p>
+    Este sitio es estático: no tiene base de datos, cuentas de usuario ni formularios. Al no recoger datos personales,
+    no hay datos personales que puedan filtrarse desde aquí.
+  </p>
+
+  <h2>2. Conexión cifrada</h2>
+  <p>
+    El sitio se sirve mediante <strong>HTTPS</strong>, de modo que la información entre tu navegador y el servidor viaja
+    cifrada. Comprueba siempre el candado en la barra de direcciones.
+  </p>
+
+  <h2>3. Pagos procesados por Hotmart</h2>
+  <p>
+    Nunca escribes tus datos de pago en este sitio. El botón "Quiero aprender" te lleva al entorno seguro de
+    <strong>Hotmart</strong>, la plataforma de productos digitales que procesa el pago con conexión cifrada y
+    estándares de seguridad de la industria de pagos. Ni el autor del curso ni el afiliado ven el número de tu tarjeta.
+  </p>
+  <ul>
+    <li>Verifica que la dirección de la página de pago empiece por <strong>https://pay.hotmart.com</strong>.</li>
+    <li>El acceso al curso te llega por correo electrónico desde Hotmart.</li>
+    <li>Las solicitudes de reembolso dentro de la garantía de 7 días se gestionan desde tu cuenta de Hotmart.</li>
+  </ul>
+
+  <h2>4. Almacenamiento en tu navegador</h2>
+  <p>
+    El temporizador de la oferta y el contador de visitantes guardan un valor numérico en el almacenamiento local de tu
+    navegador. No contiene datos personales, no se envía a ningún servidor y puedes borrarlo cuando quieras.
+  </p>
+
+  <h2>5. Proveedores</h2>
+  <p>
+    El alojamiento del sitio lo presta un proveedor externo que aplica sus propias medidas de seguridad física y lógica
+    (centros de datos protegidos, actualizaciones y protección frente a ataques). Las fuentes y las imágenes se sirven
+    desde el propio sitio.
+  </p>
+
+  <h2>6. Cómo protegerte tú también</h2>
+  <ul>
+    <li>Desconfía de mensajes que te pidan pagar el curso por transferencia a una cuenta personal.</li>
+    <li>Nunca compartas por correo o mensaje los datos completos de tu tarjeta.</li>
+    <li>Usa una contraseña única para tu cuenta de Hotmart y activa la verificación en dos pasos si está disponible.</li>
+  </ul>
+
+  <h2>7. Si detectas un problema</h2>
+  <p>
+    Si crees haber encontrado un fallo de seguridad o recibiste un mensaje sospechoso en nombre de este curso, escríbenos a{' '}
+    <a href={`mailto:${owner.email}`}>{owner.email}</a>. Lo revisaremos lo antes posible. Para incidencias con tu compra,
+    contacta también con el soporte de Hotmart.
+  </p>
+
+  <p>Consulta también nuestra <a href="/politica-de-privacidad">Política de privacidad</a>.</p>
+</LegalLayout>

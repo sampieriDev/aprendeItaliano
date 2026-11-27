@@ -1,0 +1,107 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { site } from '../data/site';
+const { owner } = site;
+---
+
+<LegalLayout
+  title="Política de privacidad"
+  description="Cómo se tratan tus datos personales al visitar este sitio y al comprar el curso a través de Hotmart."
+>
+  <p>
+    Esta política explica qué datos se tratan cuando visitas <strong>{site.name}</strong> (en adelante, "el sitio") y
+    qué ocurre cuando decides comprar el curso. La redactamos en lenguaje claro para que sepas exactamente qué pasa con tu
+    información.
+  </p>
+
+  <h2>1. Quién es el responsable</h2>
+  <p>
+    Este sitio lo gestiona <strong>{owner.name}</strong>, con residencia en {owner.country}, que actúa como
+    afiliado independiente del curso "Aprende Italiano desde Cero". Puedes escribir sobre cualquier tema de privacidad a{' '}
+    <a href={`mailto:${owner.email}`}>{owner.email}</a>.
+  </p>
+  <p>
+    El curso es creado por Rodrigo Emmanuel Peralta y se vende y entrega a través de <strong>Hotmart</strong>, que es
+    responsable de los datos que tú le proporcionas al comprar.
+  </p>
+
+  <h2>2. Qué datos recogemos en este sitio</h2>
+  <p>
+    Este sitio es una página informativa. <strong>No tiene formularios</strong> y no te pide nombre, correo, teléfono ni
+    datos de pago. Los únicos datos que se tratan son:
+  </p>
+  <ul>
+    <li>
+      <strong>Datos técnicos de conexión</strong> (dirección IP, tipo de navegador, fecha y hora de la visita), que el
+      servidor que aloja el sitio registra automáticamente por motivos de seguridad y funcionamiento.
+    </li>
+    <li>
+      <strong>Almacenamiento local del navegador</strong> (localStorage y sessionStorage) para recordar el temporizador
+      de la oferta y el contador de visitantes durante tu visita. Estos datos se quedan en tu dispositivo, no se envían a
+      ningún servidor y no te identifican.
+    </li>
+  </ul>
+
+  <h2>3. Qué pasa cuando haces clic en "Quiero aprender"</h2>
+  <p>
+    El botón te lleva a la página de pago de Hotmart mediante un enlace de afiliado. A partir de ese momento,
+    <strong>Hotmart</strong> recoge y trata los datos que le des (nombre, correo, teléfono, datos de facturación y de
+    pago) según su propia <a href="https://hotmart.com/es/legal/privacy-policy" rel="noopener" target="_blank"
+      >Política de Privacidad</a
+    >. Hotmart también puede usar cookies para registrar que llegaste desde este enlace de afiliado y asignar la
+    comisión correspondiente.
+  </p>
+  <p>
+    Como afiliado, el responsable de este sitio <strong>no recibe tus datos de pago</strong>. Hotmart solo puede compartir
+    con el afiliado información básica de la venta (por ejemplo, que se realizó una compra y su estado) para gestionar
+    comisiones.
+  </p>
+
+  <h2>4. Para qué se usan los datos</h2>
+  <ul>
+    <li>Mostrar el sitio correctamente y mantenerlo seguro.</li>
+    <li>Recordar el estado del temporizador de la oferta en tu navegador.</li>
+    <li>Atender las consultas que nos envíes por correo.</li>
+  </ul>
+  <p>No vendemos, alquilamos ni cedemos tus datos a terceros con fines comerciales.</p>
+
+  <h2>5. Base legal</h2>
+  <p>
+    Tratamos los datos técnicos por el interés legítimo de mantener el sitio funcionando y seguro, y los datos de las
+    consultas por tu consentimiento al escribirnos. Esta política busca cumplir con la legislación de protección de datos
+    aplicable, incluida la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (México) y, para
+    visitantes de la Unión Europea, el Reglamento General de Protección de Datos (RGPD).
+  </p>
+
+  <h2>6. Herramientas de terceros</h2>
+  <p>
+    Las fuentes tipográficas se sirven desde el propio sitio, sin conexiones a Google. Actualmente el sitio no usa
+    herramientas de analítica ni píxeles publicitarios. Si en el futuro se incorporan (por ejemplo, el píxel de Meta o
+    Google Analytics), esta política se actualizará antes de activarlas y, cuando la ley lo exija, se te pedirá
+    consentimiento.
+  </p>
+
+  <h2>7. Cuánto tiempo se conservan</h2>
+  <p>
+    Los registros técnicos del servidor se conservan el tiempo que defina el proveedor de alojamiento, normalmente unas
+    pocas semanas. Los correos que nos envíes se conservan mientras sea necesario para responderte. El almacenamiento
+    local de tu navegador lo puedes borrar cuando quieras desde la configuración del navegador.
+  </p>
+
+  <h2>8. Tus derechos</h2>
+  <p>
+    Puedes ejercer tus derechos de acceso, rectificación, cancelación u oposición (derechos ARCO), así como pedir la
+    limitación o portabilidad de tus datos, escribiendo a <a href={`mailto:${owner.email}`}>{owner.email}</a>. Te
+    responderemos en un plazo máximo de 20 días hábiles. Para los datos de tu compra, dirígete directamente a Hotmart.
+  </p>
+
+  <h2>9. Menores de edad</h2>
+  <p>
+    El curso está dirigido a mayores de edad. Si eres menor, la compra debe hacerla tu madre, padre o tutor legal.
+  </p>
+
+  <h2>10. Cambios en esta política</h2>
+  <p>
+    Si cambiamos esta política, publicaremos la nueva versión en esta página con su fecha de actualización.
+  </p>
+</LegalLayout>

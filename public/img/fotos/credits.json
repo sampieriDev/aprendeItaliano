@@ -1,0 +1,104 @@
+{
+ "note": "Credits for the photographs in this folder: photos.mjs credits prints the footer block for the ones the pages use.",
+ "photos": [
+  {
+   "file": "photo-f130832178-960.jpg",
+   "files": [
+    "photo-f130832178-500.jpg",
+    "photo-f130832178-960.jpg"
+   ],
+   "id": "f130832178",
+   "alt": "Florence, the Arno River and Ponte Vecchio seen from west",
+   "by": "MenkinAlRire",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Florence,_the_Arno_River_and_Ponte_Vecchio_seen_from_west.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f119123816-960.jpg",
+   "files": [
+    "photo-f119123816-500.jpg",
+    "photo-f119123816-960.jpg"
+   ],
+   "id": "f119123816",
+   "alt": "2022 Florence Arno",
+   "by": "Qasinka",
+   "licence": "CC0",
+   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:2022_Florence_Arno.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f87837847.jpg",
+   "files": [
+    "photo-f87837847-500.jpg",
+    "photo-f87837847-960.jpg",
+    "photo-f87837847.jpg"
+   ],
+   "id": "f87837847",
+   "alt": "Mm00a 0907 Country House",
+   "by": "Marsel Minga",
+   "licence": "CC0",
+   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Mm00a_0907_Country_House_(73505665).jpeg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f75789172-960.jpg",
+   "files": [
+    "photo-f75789172-500.jpg",
+    "photo-f75789172-960.jpg"
+   ],
+   "id": "f75789172",
+   "alt": "Val D Orcia In Autumn",
+   "by": "Fabrizio Lunardi",
+   "licence": "CC0",
+   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Val_D_Orcia_In_Autumn_(179351679).jpeg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f196345385.jpg",
+   "files": [
+    "photo-f196345385-500.jpg",
+    "photo-f196345385-960.jpg",
+    "photo-f196345385.jpg"
+   ],
+   "id": "f196345385",
+   "alt": "Enjoying coffee while studying outdoors on a sunny afternoon with notebooks and a warm beverage in hand",
+   "by": "Shixart1985",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Enjoying_coffee_while_studying_outdoors_on_a_sunny_afternoon_with_notebooks_and_a_warm_beverage_in_hand.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f186338743-960.jpg",
+   "files": [
+    "photo-f186338743-500.jpg",
+    "photo-f186338743-960.jpg"
+   ],
+   "id": "f186338743",
+   "alt": "Young woman taking notes and studying at desk with snacks nearby in a bright workspace setting",
+   "by": "Shixart1985",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Young_woman_taking_notes_and_studying_at_desk_with_snacks_nearby_in_a_bright_workspace_setting.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f73217993-500.jpg",
+   "files": [
+    "photo-f73217993-500.jpg"
+   ],
+   "id": "f73217993",
+   "alt": "Antico caffé greco (14869700159)",
+   "by": "Elisabetta Stringhi from Italia",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Antico_caff%C3%A9_greco_(14869700159).jpg",
+   "source": "Wikimedia Commons"
+  }
+ ]
+}

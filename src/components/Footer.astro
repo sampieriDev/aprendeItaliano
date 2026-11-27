@@ -1,0 +1,92 @@
+---
+/** Pie de página: aviso de afiliado, enlaces legales y créditos de fotos. */
+import { site, footer } from '../data/site';
+import Logo from './ui/Logo.astro';
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <div class="footer__top">
+      <a href="/" class="footer__brand" aria-label={`${site.name}, inicio`}><Logo /></a>
+      <nav class="footer__links" aria-label="Legal">
+        {footer.links.map((l) => <a href={l.href}>{l.label}</a>)}
+      </nav>
+    </div>
+    <p>{footer.disclosure}</p>
+    <p>{footer.facebook}</p>
+    <p class="footer__small">
+      Fotos vía Wikimedia Commons:{' '}
+      {
+        footer.credits.map((c, i) => (
+          <>
+            <a href={c.url} rel="noopener" target="_blank">
+              {c.by}
+            </a>{' '}
+            ({c.licence}){i < footer.credits.length - 1 ? ', ' : '.'}
+          </>
+        ))
+      }
+    </p>
+    <p class="footer__small">© {year} {site.name}</p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--ink);
+    color: rgb(244 239 230 / 0.72);
+    font-size: 0.9rem;
+    padding-block: 56px 40px;
+  }
+  .footer__inner {
+    display: grid;
+    gap: 16px;
+  }
+  .footer__inner > p {
+    max-width: 52rem;
+  }
+  .footer__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 24px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid rgb(255 255 255 / 0.1);
+  }
+  .footer__brand {
+    text-decoration: none;
+  }
+  .footer__brand :global(.logo) {
+    color: #f4efe6;
+  }
+  .footer__brand :global(.logo__mark i) {
+    box-shadow: 0 0 0 2px var(--ink);
+  }
+  .footer__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+  }
+  .footer__links a {
+    color: #f4efe6;
+    text-decoration: none;
+    padding: 12px 0;
+    background: linear-gradient(currentColor, currentColor) 0 calc(100% - 10px) / 0 1px no-repeat;
+    transition: background-size 300ms var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .footer__links a:hover {
+      background-size: 100% 1px;
+    }
+  }
+  .footer__small {
+    font-size: 0.8rem;
+    color: rgb(244 239 230 / 0.66);
+  }
+  .footer__small a {
+    color: inherit;
+  }
+</style>

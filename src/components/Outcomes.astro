@@ -1,0 +1,109 @@
+---
+/** "Lo que vas a lograr": lista numerada de objetivos junto a una foto. */
+import { outcomes } from '../data/site';
+---
+
+<section id="logros" class="section tone-surface" aria-labelledby="logros-title">
+  <div class="wrap outcomes">
+    <div class="outcomes__media" data-reveal>
+      <img
+        src={outcomes.image.src}
+        srcset={outcomes.image.srcset}
+        sizes="(max-width: 900px) 100vw, 440px"
+        width={outcomes.image.width}
+        height={outcomes.image.height}
+        alt={outcomes.image.alt}
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+
+    <div class="outcomes__body">
+      <div class="section-head">
+        <h2 id="logros-title">{outcomes.title}</h2>
+        <p>{outcomes.lead}</p>
+      </div>
+      <ol class="outcomes__list">
+        {
+          outcomes.items.map((item, i) => (
+            <li data-reveal style={`--i:${i % 2}`}>
+              <span class="outcomes__n tabular" aria-hidden="true">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <div>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .outcomes {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(40px, 7vw, 96px);
+    align-items: start;
+  }
+  .outcomes__media {
+    position: sticky;
+    top: calc(var(--offerbar-h) + var(--header-h) + 32px);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    aspect-ratio: 4 / 5;
+  }
+  .outcomes__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .outcomes__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 36px 40px;
+  }
+  .outcomes__list li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 16px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+  }
+  .outcomes__n {
+    font: 500 1rem/1.6 var(--font-display);
+    color: var(--accent);
+  }
+  .outcomes__list h3 {
+    margin-bottom: 6px;
+  }
+  .outcomes__list p {
+    color: var(--ink-soft);
+  }
+
+  @media (max-width: 900px) {
+    .outcomes {
+      grid-template-columns: 1fr;
+    }
+    .outcomes__media {
+      position: static;
+      aspect-ratio: 16 / 10;
+    }
+    .outcomes__media img {
+      object-position: 50% 30%;
+    }
+  }
+  @media (max-width: 600px) {
+    .outcomes__list {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+  }
+</style>

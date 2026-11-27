@@ -1,0 +1,68 @@
+---
+/** Testimonios reales de alumnos, en columnas. */
+import { testimonials } from '../data/site';
+---
+
+<section id="opiniones" class="section" aria-labelledby="opiniones-title">
+  <div class="wrap">
+    <div class="section-head center">
+      <h2 id="opiniones-title">{testimonials.title}</h2>
+    </div>
+
+    <ul class="quotes">
+      {
+        testimonials.items.map((t, i) => (
+          <li class="quote" data-reveal style={`--i:${i % 3}`}>
+            <blockquote>“{t.text}”</blockquote>
+            <div class="quote__who">
+              <img src={t.photo} alt="" width="48" height="48" loading="lazy" decoding="async" />
+              <span>{t.name}</span>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .quotes {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    columns: 3 300px;
+    column-gap: 20px;
+  }
+  .quote {
+    break-inside: avoid;
+    margin-bottom: 20px;
+    padding: 28px;
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow:
+      inset 0 0 0 1px var(--line),
+      var(--shadow-sm);
+    display: grid;
+    gap: 18px;
+  }
+  .quote blockquote {
+    margin: 0;
+    text-indent: -0.4em;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: var(--ink);
+  }
+  .quote__who {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+  }
+  .quote__who img {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 0 0 1px var(--line);
+  }
+</style>

@@ -1,0 +1,175 @@
+---
+/** Primera pantalla: título, precio, botón, prueba social y foto con frases en italiano. */
+import { hero, offer } from '../data/site';
+import Button from './ui/Button.astro';
+import Icon from './ui/Icon.astro';
+import ViewersBadge from './ViewersBadge.astro';
+import PhraseCard from './PhraseCard.astro';
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero__grid">
+    <div class="hero__copy" data-enter>
+      <h1 id="hero-title" style="--i:0">
+        {hero.title} <span class="accent-text">{hero.titleAccent}</span>
+      </h1>
+      <p class="hero__lead" style="--i:1">{hero.lead}</p>
+
+      <div class="hero__price" style="--i:2">
+        <span class="hero__now">{offer.priceNow}</span>
+        <span class="hero__before"><s>{offer.priceBefore}</s> hoy con {offer.saving} de descuento</span>
+      </div>
+
+      <div class="hero__actions" style="--i:3">
+        <Button size="lg" />
+        <ViewersBadge />
+      </div>
+
+      <ul class="hero__facts" style="--i:4">
+        {
+          hero.facts.map((f) => (
+            <li>
+              <Icon name="check" size={16} />
+              {f}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="hero__media" data-enter>
+      <div class="hero__frame" style="--i:2">
+        <img
+          src={hero.image.src}
+          srcset={hero.image.srcset}
+          sizes="(max-width: 900px) 100vw, 560px"
+          width={hero.image.width}
+          height={hero.image.height}
+          alt={hero.image.alt}
+          fetchpriority="high"
+          decoding="async"
+        />
+      </div>
+      <div class="hero__card" style="--i:5">
+        <PhraseCard />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-block: clamp(40px, 7vw, 88px) clamp(64px, 8vw, 112px);
+    min-height: calc(100svh - var(--offerbar-h) - var(--header-h));
+    display: grid;
+    align-items: center;
+  }
+  .hero__grid {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: clamp(40px, 6vw, 80px);
+    align-items: center;
+  }
+  .hero__copy {
+    display: grid;
+    gap: 26px;
+    justify-items: start;
+  }
+  .hero__lead {
+    font-size: clamp(1.08rem, 1.4vw, 1.22rem);
+    color: var(--ink-soft);
+    max-width: 34rem;
+  }
+
+  .hero__price {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+  }
+  .hero__now {
+    font: 500 2.4rem/1 var(--font-display);
+    letter-spacing: -0.02em;
+  }
+  .hero__before {
+    color: var(--muted);
+  }
+
+  .hero__actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px 24px;
+  }
+
+  .hero__facts {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+  }
+  .hero__facts li {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .hero__facts :global(svg) {
+    color: var(--olive);
+  }
+
+  .hero__media {
+    position: relative;
+    padding-bottom: 48px;
+  }
+  .hero__frame {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    aspect-ratio: 4 / 4.4;
+  }
+  .hero__frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 60% 50%;
+    transition: transform 1200ms var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .hero__frame:hover img {
+      transform: scale(1.025);
+    }
+  }
+  .hero__card {
+    position: absolute;
+    left: clamp(-40px, -3vw, -16px);
+    bottom: 0;
+    width: min(320px, 80%);
+  }
+
+  @media (max-width: 900px) {
+    .hero {
+      min-height: 0;
+    }
+    .hero__grid {
+      grid-template-columns: 1fr;
+    }
+    .hero__frame {
+      aspect-ratio: 16 / 11;
+    }
+    .hero__card {
+      left: 16px;
+    }
+  }
+  @media (max-width: 640px) {
+    .hero__actions {
+      width: 100%;
+    }
+    .hero__actions :global(.btn) {
+      width: 100%;
+    }
+  }
+</style>

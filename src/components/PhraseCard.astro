@@ -1,0 +1,106 @@
+---
+/**
+ * Tarjeta con frases en italiano que rotan suavemente (sobre la foto del hero).
+ * Las frases se editan en `hero.phrases` (src/data/site.ts).
+ */
+import { hero } from '../data/site';
+const [first] = hero.phrases;
+---
+
+<figure class="phrase" data-phrases={JSON.stringify(hero.phrases)}>
+  <span class="phrase__tag">Frases que aprenderás a decir</span>
+  <blockquote class="phrase__it" lang="it" data-phrase-it>{first.it}</blockquote>
+  <figcaption class="phrase__es" data-phrase-es>{first.es}</figcaption>
+  <span class="phrase__dots" aria-hidden="true">
+    {hero.phrases.map((_, i) => <i class:list={{ on: i === 0 }} />)}
+  </span>
+</figure>
+
+<script>
+  const card = document.querySelector<HTMLElement>('[data-phrases]');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (card && !reduce) {
+    const phrases: { it: string; es: string }[] = JSON.parse(card.dataset.phrases ?? '[]');
+    const it = card.querySelector<HTMLElement>('[data-phrase-it]')!;
+    const es = card.querySelector<HTMLElement>('[data-phrase-es]')!;
+    const dots = [...card.querySelectorAll<HTMLElement>('.phrase__dots i')];
+    let i = 0;
+    let timer: number | undefined;
+
+    const show = () => {
+      i = (i + 1) % phrases.length;
+      card.classList.add('is-out');
+      window.setTimeout(() => {
+        it.textContent = phrases[i].it;
+        es.textContent = phrases[i].es;
+        dots.forEach((d, n) => d.classList.toggle('on', n === i));
+        card.classList.remove('is-out');
+      }, 280);
+    };
+    const play = () => (timer = window.setInterval(show, 3200));
+    const pause = () => window.clearInterval(timer);
+    // Empieza cuando termina la entrada del hero; se pausa al pasar el cursor
+    window.setTimeout(play, 1400);
+    card.addEventListener('mouseenter', pause);
+    card.addEventListener('mouseleave', play);
+  }
+</script>
+
+<style>
+  .phrase {
+    margin: 0;
+    padding: 20px 22px 18px;
+    border-radius: var(--radius);
+    background: rgb(255 253 249 / 0.94);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: var(--shadow);
+    display: grid;
+    gap: 6px;
+  }
+  .phrase__tag {
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .phrase__it,
+  .phrase__es {
+    transition:
+      opacity 280ms var(--ease-out),
+      transform 280ms var(--ease-out),
+      filter 280ms var(--ease-out);
+  }
+  .phrase__it {
+    margin: 0;
+    font: italic 500 1.45rem/1.2 var(--font-display);
+    color: var(--ink);
+  }
+  .phrase__es {
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+    transition-delay: 40ms;
+  }
+  .phrase.is-out .phrase__it,
+  .phrase.is-out .phrase__es {
+    opacity: 0;
+    transform: translateY(-6px);
+    filter: blur(4px);
+  }
+  .phrase__dots {
+    display: flex;
+    gap: 5px;
+    margin-top: 6px;
+  }
+  .phrase__dots i {
+    width: 6px;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--line);
+    transition:
+      width 400ms var(--ease-out),
+      background-color 400ms ease;
+  }
+  .phrase__dots i.on {
+    width: 18px;
+    background: var(--accent);
+  }
+</style>

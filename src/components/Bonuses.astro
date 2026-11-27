@@ -1,0 +1,149 @@
+---
+/** Los 4 bonos con su valor. */
+import { bonuses } from '../data/site';
+import Icon from './ui/Icon.astro';
+---
+
+<section id="bonos" class="section tone-sand" aria-labelledby="bonos-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="bonos-title">{bonuses.title}</h2>
+      <p>{bonuses.lead}</p>
+    </div>
+
+    <ol class="bonus-list">
+      {
+        bonuses.items.map((b, i) => (
+          <li class="bonus" data-reveal style={`--i:${i % 2}`}>
+            <span class="bonus__icon">
+              <Icon name={b.icon} size={24} />
+            </span>
+            <div class="bonus__body">
+              <span class="bonus__n">Bono {i + 1}</span>
+              <h3>{b.title}</h3>
+              <p>{b.text}</p>
+            </div>
+            <span class="bonus__value">
+              {b.value.includes('USD') ? (
+                <>
+                  <s>{b.value}</s>
+                  <strong>Gratis</strong>
+                </>
+              ) : (
+                <strong>{b.value}</strong>
+              )}
+            </span>
+          </li>
+        ))
+      }
+    </ol>
+
+    <p class="bonus-total" data-reveal>
+      <Icon name="gift" size={20} />
+      Valor total de los bonos: <s>{bonuses.totalValue}</s> <strong>incluidos hoy</strong>
+    </p>
+  </div>
+</section>
+
+<style>
+  .bonus-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .bonus {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 20px;
+    align-items: start;
+    padding: 28px;
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow:
+      inset 0 0 0 1px var(--line),
+      var(--shadow-sm);
+    transition:
+      transform 300ms var(--ease-out),
+      box-shadow 300ms var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .bonus:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        inset 0 0 0 1px var(--line),
+        var(--shadow);
+    }
+  }
+  .bonus__icon {
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    border-radius: 16px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .bonus__body {
+    display: grid;
+    gap: 6px;
+  }
+  .bonus__n {
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+  .bonus__body p {
+    color: var(--ink-soft);
+    font-size: 0.98rem;
+  }
+  .bonus__value {
+    display: grid;
+    justify-items: end;
+    gap: 2px;
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+  .bonus__value s {
+    color: var(--muted);
+  }
+  .bonus__value strong {
+    color: var(--olive);
+  }
+
+  .bonus-total {
+    margin-top: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 1.05rem;
+    color: var(--ink-soft);
+  }
+  .bonus-total :global(svg) {
+    color: var(--accent);
+  }
+  .bonus-total strong {
+    color: var(--ink);
+  }
+
+  @media (max-width: 900px) {
+    .bonus-list {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 480px) {
+    .bonus {
+      grid-template-columns: auto 1fr;
+      padding: 22px;
+    }
+    .bonus__value {
+      grid-column: 2;
+      justify-items: start;
+      display: flex;
+      gap: 8px;
+    }
+  }
+</style>

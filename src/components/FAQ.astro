@@ -1,0 +1,114 @@
+---
+/** Preguntas frecuentes con apertura suave (details/summary, funciona sin JS). */
+import { faq } from '../data/site';
+import Icon from './ui/Icon.astro';
+---
+
+<section id="preguntas" class="section tone-surface" aria-labelledby="preguntas-title">
+  <div class="wrap faq">
+    <div class="section-head">
+      <h2 id="preguntas-title">{faq.title}</h2>
+    </div>
+    <div class="faq__list">
+      {
+        faq.items.map((item) => (
+          <details class="faq__item" data-faq>
+            <summary>
+              <span>{item.q}</span>
+              <Icon name="plus" size={20} class="faq__icon" />
+            </summary>
+            <div class="faq__answer">
+              <p>{item.a}</p>
+            </div>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  // Anima la altura al abrir/cerrar; sin JS el <details> funciona igual.
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  for (const d of document.querySelectorAll<HTMLDetailsElement>('[data-faq]')) {
+    const summary = d.querySelector('summary')!;
+    const answer = d.querySelector<HTMLElement>('.faq__answer')!;
+    summary.addEventListener('click', (e) => {
+      if (reduce) return;
+      e.preventDefault();
+      if (d.open) {
+        const h = answer.scrollHeight;
+        d.classList.remove('is-open');
+        answer.animate([{ height: `${h}px`, opacity: 1 }, { height: '0px', opacity: 0 }], {
+          duration: 260,
+          easing: 'cubic-bezier(0.23, 1, 0.32, 1)',
+        }).onfinish = () => (d.open = false);
+      } else {
+        d.open = true;
+        d.classList.add('is-open');
+        const h = answer.scrollHeight;
+        answer.animate([{ height: '0px', opacity: 0 }, { height: `${h}px`, opacity: 1 }], {
+          duration: 380,
+          easing: 'cubic-bezier(0.23, 1, 0.32, 1)',
+        });
+      }
+    });
+  }
+</script>
+
+<style>
+  .faq {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: clamp(32px, 6vw, 80px);
+    align-items: start;
+  }
+  .faq__list {
+    border-top: 1px solid var(--line);
+  }
+  .faq__item {
+    border-bottom: 1px solid var(--line);
+  }
+  .faq__item summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 22px 4px;
+    min-height: 44px;
+    font-weight: 600;
+    font-size: 1.08rem;
+    transition: color 200ms ease;
+  }
+  .faq__item summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq__item :global(.faq__icon) {
+    flex: none;
+    color: var(--accent);
+    transition: transform 300ms var(--ease-out);
+  }
+  .faq__item[open] :global(.faq__icon) {
+    transform: rotate(45deg);
+  }
+  .faq__answer {
+    overflow: hidden;
+  }
+  .faq__answer p {
+    padding: 0 4px 24px;
+    color: var(--ink-soft);
+    max-width: 40rem;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .faq__item summary:hover {
+      color: var(--accent-hover);
+    }
+  }
+  @media (max-width: 900px) {
+    .faq {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,182 @@
+---
+/**
+ * Temporizador de la oferta. Su configuración vive en `offer.countdown` (src/data/site.ts).
+ * Todos los temporizadores de la página comparten la misma hora de fin.
+ *
+ * <Countdown />               → cajas grandes (sección de precio)
+ * <Countdown variant="inline" /> → texto compacto (barra superior)
+ */
+import { offer } from '../data/site';
+
+interface Props {
+  variant?: 'boxes' | 'inline';
+  class?: string;
+}
+const { variant = 'boxes', class: className = '' } = Astro.props;
+const c = offer.countdown;
+const units = [
+  { key: 'h', label: 'horas' },
+  { key: 'm', label: 'min' },
+  { key: 's', label: 'seg' },
+];
+---
+
+<div
+  class:list={['countdown', `countdown--${variant}`, className]}
+  data-countdown
+  data-mode={c.mode}
+  data-minutes={c.evergreenMinutes}
+  data-date={c.fixedDate}
+  data-expired={c.expiredLabel}
+  role="timer"
+  aria-label={c.label}
+>
+  {
+    units.map((u, i) => (
+      <>
+        {i > 0 && (
+          <span class="countdown__sep" aria-hidden="true">
+            :
+          </span>
+        )}
+        <span class="countdown__unit">
+          <span class="countdown__num tabular" data-unit={u.key}>
+            00
+          </span>
+          {variant === 'boxes' && <span class="countdown__label">{u.label}</span>}
+        </span>
+      </>
+    ))
+  }
+</div>
+
+<script>
+  type Mode = 'midnight' | 'evergreen' | 'fixed';
+  const KEY = 'aic-offer-end';
+
+  function endTime(el: HTMLElement): number {
+    const mode = (el.dataset.mode ?? 'midnight') as Mode;
+    const now = Date.now();
+    if (mode === 'fixed') {
+      const t = Date.parse(el.dataset.date ?? '');
+      if (!Number.isNaN(t)) return t;
+    }
+    if (mode === 'evergreen') {
+      const minutes = Number(el.dataset.minutes ?? 45);
+      try {
+        const saved = Number(localStorage.getItem(KEY));
+        if (saved && saved > now) return saved;
+        const end = now + minutes * 60_000;
+        localStorage.setItem(KEY, String(end));
+        return end;
+      } catch {
+        return now + minutes * 60_000;
+      }
+    }
+    const d = new Date();
+    d.setHours(23, 59, 59, 999);
+    return d.getTime();
+  }
+
+  const pad = (n: number) => String(n).padStart(2, '0');
+
+  function start() {
+    const timers = [...document.querySelectorAll<HTMLElement>('[data-countdown]')];
+    if (!timers.length) return;
+    const end = endTime(timers[0]);
+
+    const tick = () => {
+      let diff = Math.max(0, end - Date.now());
+      const h = Math.floor(diff / 3_600_000);
+      diff -= h * 3_600_000;
+      const m = Math.floor(diff / 60_000);
+      diff -= m * 60_000;
+      const s = Math.floor(diff / 1000);
+      const values: Record<string, string> = { h: pad(h), m: pad(m), s: pad(s) };
+
+      for (const t of timers) {
+        for (const node of t.querySelectorAll<HTMLElement>('[data-unit]')) {
+          const v = values[node.dataset.unit!];
+          if (node.textContent !== v) {
+            node.textContent = v;
+            // Pequeño "tick" visual solo cuando cambia el valor
+            node.classList.remove('is-tick');
+            void node.offsetWidth;
+            node.classList.add('is-tick');
+          }
+        }
+      }
+      if (end - Date.now() <= 0) {
+        timers.forEach((t) => t.classList.add('is-expired'));
+        return;
+      }
+      setTimeout(tick, 1000 - (Date.now() % 1000));
+    };
+    tick();
+  }
+
+  start();
+</script>
+
+<style>
+  .countdown {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .countdown__unit {
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+  }
+  .countdown__num {
+    display: inline-block;
+  }
+  .countdown__num.is-tick {
+    animation: tick 420ms var(--ease-out);
+  }
+  @keyframes tick {
+    from {
+      opacity: 0.35;
+      transform: translateY(-4px);
+      filter: blur(2px);
+    }
+  }
+
+  /* Cajas */
+  .countdown--boxes {
+    gap: 10px;
+  }
+  .countdown--boxes .countdown__num {
+    min-width: 2.2ch;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: var(--surface);
+    box-shadow:
+      inset 0 0 0 1px var(--line),
+      var(--shadow-sm);
+    font: 500 clamp(1.8rem, 4vw, 2.4rem) / 1 var(--font-display);
+    text-align: center;
+    color: var(--ink);
+  }
+  .countdown--boxes .countdown__sep {
+    font: 500 1.8rem/1 var(--font-display);
+    color: var(--muted);
+    padding-top: 14px;
+  }
+  .countdown__label {
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* En línea */
+  .countdown--inline {
+    gap: 2px;
+    font-weight: 700;
+  }
+  .countdown--inline .countdown__sep {
+    opacity: 0.6;
+  }
+</style>

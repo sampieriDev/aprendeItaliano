@@ -1,0 +1,48 @@
+---
+/** Barra superior fija con el temporizador de la oferta. */
+import { offer } from '../data/site';
+import Countdown from './Countdown.astro';
+import Icon from './ui/Icon.astro';
+---
+
+<div class="offerbar">
+  <div class="wrap offerbar__inner">
+    <Icon name="clock" size={16} class="offerbar__icon" />
+    <span class="offerbar__text">
+      <span class="offerbar__label">{offer.countdown.label}</span>
+      <span class="offerbar__label--short">Oferta termina en</span>
+    </span>
+    <Countdown variant="inline" />
+  </div>
+</div>
+
+<style>
+  .offerbar {
+    height: var(--offerbar-h);
+    background: var(--ink);
+    color: #f4efe6;
+    font-size: 0.9rem;
+  }
+  .offerbar__inner {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+  .offerbar :global(.offerbar__icon) {
+    color: #e9b89c;
+    flex: none;
+  }
+  .offerbar__label--short {
+    display: none;
+  }
+  @media (max-width: 480px) {
+    .offerbar__label {
+      display: none;
+    }
+    .offerbar__label--short {
+      display: inline;
+    }
+  }
+</style>

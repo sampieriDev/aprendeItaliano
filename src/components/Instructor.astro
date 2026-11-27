@@ -1,0 +1,64 @@
+---
+/** Presentación de la instructora. */
+import { instructor } from '../data/site';
+---
+
+<section id="instructora" class="section tone-sage" aria-labelledby="instructora-title">
+  <div class="wrap instructor">
+    <img
+      class="instructor__photo"
+      src={instructor.photo}
+      width="200"
+      height="200"
+      alt={`Retrato de ${instructor.name}`}
+      loading="lazy"
+      decoding="async"
+      data-reveal
+    />
+    <div class="instructor__body" data-reveal style="--i:1">
+      <h2 id="instructora-title">
+        {instructor.title}: <span class="accent-text">{instructor.name}</span>
+      </h2>
+      <p class="instructor__text">{instructor.text}</p>
+      <p class="instructor__author">{instructor.author}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .instructor {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: clamp(28px, 5vw, 64px);
+    align-items: center;
+    max-width: 960px;
+  }
+  .instructor__photo {
+    width: clamp(140px, 18vw, 200px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow:
+      0 0 0 8px rgb(255 255 255 / 0.6),
+      var(--shadow);
+  }
+  .instructor__body {
+    display: grid;
+    gap: 16px;
+  }
+  .instructor__text {
+    font-size: 1.15rem;
+    color: var(--ink-soft);
+    max-width: 38rem;
+  }
+  .instructor__author {
+    font-size: 0.95rem;
+    color: var(--muted);
+  }
+  @media (max-width: 640px) {
+    .instructor {
+      grid-template-columns: 1fr;
+      justify-items: start;
+    }
+  }
+</style>

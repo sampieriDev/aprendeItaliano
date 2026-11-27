@@ -1,0 +1,120 @@
+---
+/**
+ * "N personas están viendo este curso ahora".
+ * Configuración en `offer.viewers` (src/data/site.ts). Con enabled: false no se muestra.
+ * El número arranca dentro del rango y cambia suavemente cada pocos segundos.
+ */
+import { offer } from '../data/site';
+
+interface Props {
+  class?: string;
+}
+const { class: className = '' } = Astro.props;
+const v = offer.viewers;
+const initial = Math.round((v.min + v.max) / 2);
+---
+
+{
+  v.enabled && (
+    <p class:list={['viewers', className]} data-viewers data-min={v.min} data-max={v.max}>
+      <span class="viewers__dot" aria-hidden="true" />
+      <span class="viewers__num tabular" data-viewers-num>
+        {initial}
+      </span>
+      <span>{v.text}</span>
+    </p>
+  )
+}
+
+<script>
+  function initViewers() {
+    const badges = [...document.querySelectorAll<HTMLElement>('[data-viewers]')];
+    if (!badges.length) return;
+    const min = Number(badges[0].dataset.min ?? 10);
+    const max = Number(badges[0].dataset.max ?? 30);
+    const KEY = 'aic-viewers';
+    let n: number;
+    try {
+      n = Number(sessionStorage.getItem(KEY)) || 0;
+    } catch {
+      n = 0;
+    }
+    if (n < min || n > max) n = Math.floor(min + Math.random() * (max - min + 1));
+
+    const render = () => {
+      for (const b of badges) {
+        const num = b.querySelector<HTMLElement>('[data-viewers-num]');
+        if (!num || num.textContent === String(n)) continue;
+        num.classList.remove('is-change');
+        void num.offsetWidth;
+        num.textContent = String(n);
+        num.classList.add('is-change');
+      }
+      try {
+        sessionStorage.setItem(KEY, String(n));
+      } catch {}
+    };
+    render();
+
+    const step = () => {
+      const delta = Math.random() < 0.5 ? -1 : 1;
+      const jump = Math.random() < 0.25 ? 2 : 1;
+      n = Math.min(max, Math.max(min, n + delta * jump));
+      render();
+      setTimeout(step, 4000 + Math.random() * 5000);
+    };
+    setTimeout(step, 3500);
+  }
+  initViewers();
+</script>
+
+<style>
+  .viewers {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9375rem;
+    color: var(--ink-soft);
+  }
+  .viewers__num {
+    display: inline-block;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .viewers__num.is-change {
+    animation: num-in 500ms var(--ease-out);
+  }
+  @keyframes num-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+      filter: blur(3px);
+    }
+  }
+  .viewers__dot {
+    position: relative;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #4f9a5a;
+    flex: none;
+  }
+  .viewers__dot::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: inherit;
+    animation: pulse 2.4s var(--ease-out) infinite;
+  }
+  @keyframes pulse {
+    from {
+      transform: scale(1);
+      opacity: 0.5;
+    }
+    to {
+      transform: scale(3);
+      opacity: 0;
+    }
+  }
+</style>

@@ -1,0 +1,120 @@
+---
+/**
+ * Encabezado fijo: barra de oferta + logotipo + navegación + botón.
+ * showOffer={false} oculta la barra del temporizador (páginas legales).
+ */
+import { site, nav } from '../data/site';
+import OfferBar from './OfferBar.astro';
+import Logo from './ui/Logo.astro';
+import Button from './ui/Button.astro';
+
+interface Props {
+  showOffer?: boolean;
+}
+const { showOffer = true } = Astro.props;
+---
+
+<header class:list={['site-header', { 'no-offer': !showOffer }]} data-header>
+  {showOffer && <OfferBar />}
+  <div class="bar">
+    <div class="wrap bar__inner">
+      <a href="/" class="bar__brand" aria-label={`${site.name}, inicio`}>
+        <Logo />
+      </a>
+      <nav class="bar__nav" aria-label="Secciones">
+        {nav.map((item) => <a href={item.href}>{item.label}</a>)}
+      </nav>
+      <Button size="sm" arrow={false} class="bar__cta" />
+    </div>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  if (header) {
+    const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  .bar {
+    height: var(--header-h);
+    background: rgb(250 246 239 / 0.86);
+    backdrop-filter: saturate(1.4) blur(14px);
+    -webkit-backdrop-filter: saturate(1.4) blur(14px);
+    border-bottom: 1px solid transparent;
+    transition:
+      border-color 300ms ease,
+      background-color 300ms ease;
+  }
+  .site-header.is-scrolled .bar {
+    border-bottom-color: var(--line);
+    background: rgb(250 246 239 / 0.94);
+  }
+  .bar__inner {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  .bar__brand {
+    text-decoration: none;
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+  }
+  .bar__nav {
+    display: flex;
+    gap: 4px;
+    margin-left: auto;
+  }
+  .bar__nav a {
+    position: relative;
+    padding: 12px 12px;
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+    text-decoration: none;
+    transition: color 200ms ease;
+  }
+  .bar__nav a::after {
+    content: '';
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 8px;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 300ms var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .bar__nav a:hover {
+      color: var(--ink);
+    }
+    .bar__nav a:hover::after {
+      transform: scaleX(1);
+    }
+  }
+  @media (max-width: 860px) {
+    .bar__nav {
+      display: none;
+    }
+    .bar__inner {
+      justify-content: space-between;
+    }
+  }
+  /* En móvil el botón vive en el hero y en la barra inferior fija */
+  @media (max-width: 640px) {
+    .bar__inner :global(.bar__cta) {
+      display: none;
+    }
+  }
+</style>

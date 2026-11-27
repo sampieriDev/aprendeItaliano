@@ -1,0 +1,87 @@
+---
+/**
+ * Barra fija inferior en móvil con precio y botón.
+ * Aparece después del hero y se oculta cuando el bloque de precio está en pantalla.
+ */
+import { offer } from '../data/site';
+import Button from './ui/Button.astro';
+---
+
+<div class="mcta" data-mcta aria-hidden="true">
+  <div class="mcta__price">
+    <s>{offer.priceBefore}</s>
+    <strong>{offer.priceNow}</strong>
+  </div>
+  <Button size="sm" />
+</div>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('[data-mcta]');
+  const hero = document.querySelector('.hero');
+  const price = document.querySelector('#precio .pricing__card');
+  const final = document.querySelector('.final');
+  if (bar && hero) {
+    const seen = new Map<Element, boolean>();
+    const update = () => {
+      const pastHero = seen.get(hero) === false;
+      const priceVisible = (price && seen.get(price)) || (final && seen.get(final));
+      const show = pastHero && !priceVisible;
+      bar.classList.toggle('is-visible', !!show);
+      bar.setAttribute('aria-hidden', show ? 'false' : 'true');
+      bar.querySelectorAll('a').forEach((a) => (a.tabIndex = show ? 0 : -1));
+    };
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => seen.set(e.target, e.isIntersecting));
+      update();
+    });
+    [hero, price, final].forEach((el) => el && io.observe(el));
+  }
+</script>
+
+<style>
+  .mcta {
+    display: none;
+  }
+  @media (max-width: 640px) {
+    .mcta {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: calc(12px + env(safe-area-inset-bottom));
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 10px 10px 20px;
+      border-radius: 999px;
+      background: rgb(255 253 249 / 0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: var(--shadow-lg), inset 0 0 0 1px var(--line);
+      transform: translateY(calc(100% + 24px));
+      opacity: 0;
+      pointer-events: none;
+      transition:
+        transform 450ms var(--ease-out),
+        opacity 300ms ease;
+    }
+    .mcta.is-visible {
+      transform: none;
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .mcta__price {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .mcta__price s {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    .mcta__price strong {
+      font: 500 1.35rem/1 var(--font-display);
+    }
+  }
+</style>

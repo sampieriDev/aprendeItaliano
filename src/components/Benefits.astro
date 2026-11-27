@@ -1,0 +1,105 @@
+---
+/** Beneficios de estudiar en línea: foto ancha + lista con iconos. */
+import { benefits } from '../data/site';
+import Icon from './ui/Icon.astro';
+---
+
+<section id="beneficios" class="section" aria-labelledby="beneficios-title">
+  <div class="wrap">
+    <div class="benefits__top">
+      <div class="section-head">
+        <h2 id="beneficios-title">{benefits.title}</h2>
+      </div>
+      <div class="benefits__media" data-reveal>
+        <img
+          src={benefits.image.src}
+          srcset={benefits.image.srcset}
+          sizes="(max-width: 900px) 100vw, 640px"
+          width={benefits.image.width}
+          height={benefits.image.height}
+          alt={benefits.image.alt}
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+    </div>
+
+    <ul class="benefits__list">
+      {
+        benefits.items.map((b, i) => (
+          <li data-reveal style={`--i:${i % 3}`}>
+            <span class="benefits__icon">
+              <Icon name={b.icon} size={22} />
+            </span>
+            <h3>{b.title}</h3>
+            <p>{b.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .benefits__top {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: clamp(32px, 6vw, 80px);
+    align-items: end;
+    margin-bottom: clamp(48px, 7vw, 80px);
+  }
+  .benefits__top .section-head {
+    margin-bottom: 0;
+  }
+  .benefits__media {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    box-shadow: var(--shadow);
+  }
+  .benefits__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .benefits__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 44px 40px;
+  }
+  .benefits__list li {
+    display: grid;
+    gap: 10px;
+    align-content: start;
+  }
+  .benefits__icon {
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    background: var(--olive-soft);
+    color: var(--olive);
+    margin-bottom: 6px;
+  }
+  .benefits__list p {
+    color: var(--ink-soft);
+  }
+  @media (max-width: 900px) {
+    .benefits__top {
+      grid-template-columns: 1fr;
+    }
+    .benefits__list {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 600px) {
+    .benefits__list {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+  }
+</style>

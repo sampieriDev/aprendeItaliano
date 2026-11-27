@@ -1,0 +1,90 @@
+---
+/** Layout para páginas de texto legal (privacidad, seguridad de datos). */
+import BaseLayout from './BaseLayout.astro';
+import Button from '../components/ui/Button.astro';
+import { site } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+---
+
+<BaseLayout title={title} description={description} showOffer={false}>
+  <article class="legal">
+    <div class="wrap legal__wrap">
+      <header class="legal__head">
+        <a href="/" class="legal__back">← Volver al curso</a>
+        <h1>{title}</h1>
+        <p>Última actualización: {site.legalUpdated}</p>
+      </header>
+      <div class="legal__body">
+        <slot />
+      </div>
+      <div class="legal__cta">
+        <Button />
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .legal {
+    padding-block: clamp(48px, 8vw, 96px) var(--section-y);
+  }
+  .legal__wrap {
+    max-width: 780px;
+  }
+  .legal__head {
+    display: grid;
+    gap: 14px;
+    padding-bottom: 32px;
+    margin-bottom: 40px;
+    border-bottom: 1px solid var(--line);
+  }
+  .legal__head h1 {
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+  }
+  .legal__head p {
+    color: var(--muted);
+  }
+  .legal__back {
+    justify-self: start;
+    padding: 10px 0;
+    color: var(--ink-soft);
+    text-decoration: none;
+    font-size: 0.95rem;
+  }
+  .legal__back:hover {
+    color: var(--ink);
+  }
+  .legal__body {
+    display: grid;
+    gap: 18px;
+  }
+  .legal__body :global(h2) {
+    font-size: 1.6rem;
+    margin-top: 28px;
+  }
+  .legal__body :global(p),
+  .legal__body :global(li) {
+    color: var(--ink-soft);
+    max-width: 68ch;
+  }
+  .legal__body :global(ul) {
+    margin: 0;
+    padding-left: 1.2em;
+    display: grid;
+    gap: 8px;
+  }
+  .legal__body :global(strong) {
+    color: var(--ink);
+  }
+  .legal__body :global(a) {
+    color: var(--accent-hover);
+  }
+  .legal__cta {
+    margin-top: 56px;
+  }
+</style>
