@@ -19,9 +19,6 @@ export const site = {
   checkoutUrl: 'https://go.hotmart.com/Y98116200B?ap=408c',
   ctaLabel: 'Quiero aprender',
 
-  /** ID del píxel de Meta (se carga desde el componente MetaPixel) */
-  metaPixelId: '3270727419782763',
-
   /** Datos del responsable del sitio (usados en las páginas legales) */
   owner: {
     name: '[Tu nombre o marca]', // ← CAMBIA ESTO por tu nombre o el de tu marca
